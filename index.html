@@ -197,10 +197,13 @@ const HEROES = [{"src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
 const PLANS = [{"n": "A-0", "t": "Cover, index and finish schedule", "src": "drawings/p-01.jpg"}, {"n": "A-1", "t": "Finish plan", "src": "drawings/p-02.jpg"}, {"n": "A-2", "t": "Fixture and lighting plan", "src": "drawings/p-03.jpg"}, {"n": "A-3", "t": "Primary suite elevations", "src": "drawings/p-04.jpg"}, {"n": "A-3.1", "t": "Ensuite tub walls - Camouflage Luxe slab cut plan", "src": "drawings/p-05.jpg"}, {"n": "A-3.2", "t": "Ensuite + servery - Calacatta Paonazzo alternate", "src": "drawings/p-06.jpg"}, {"n": "A-4", "t": "Guest bath plan and elevations", "src": "drawings/p-07.jpg"}, {"n": "A-4.1", "t": "Guest shower - Tempesta slab cut plan", "src": "drawings/p-08.jpg"}, {"n": "A-5", "t": "3D finish studies - baths and servery", "src": "drawings/p-09.jpg"}, {"n": "A-6", "t": "Bedroom millwork elevations", "src": "drawings/p-10.jpg"}, {"n": "A-7", "t": "Primary bedroom 3D views", "src": "drawings/p-11.jpg"}, {"n": "A-8", "t": "Living room TV wall", "src": "drawings/p-12.jpg"}, {"n": "A-9", "t": "Living room 3D view", "src": "drawings/p-13.jpg"}, {"n": "A-10", "t": "Dressing-area wardrobe", "src": "drawings/p-14.jpg"}, {"n": "A-11", "t": "Dressing area 3D view", "src": "drawings/p-15.jpg"}];
 // ---------- drawing-set viewer (also opened by clicking the printed set on the kitchen bar)
 (function () {
+  // Sheets get renumbered between revisions (p-06 can hold a different sheet next Rev), so tag image URLs with
+  // the revision from the PDF name; otherwise browsers and the Pages CDN keep showing the old cached image.
+  const rev = (document.getElementById('pdl').getAttribute('href').match(/_r(\d+)\.pdf$/) || [])[1];
   const el = document.getElementById('plans'), list = document.getElementById('plist'), img = document.getElementById('pimg'), sheet = document.getElementById('psheet');
   let i = 0, opener = null;
   PLANS.forEach((p, k) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${p.n}</b><span>${p.t}</span>`; b.onclick = () => show(k); list.appendChild(b); });
-  function show(k) { i = (k + PLANS.length) % PLANS.length; img.src = PLANS[i].src; img.alt = PLANS[i].n + ' ' + PLANS[i].t; sheet.classList.remove('zoom'); sheet.scrollTo(0, 0);
+  function show(k) { i = (k + PLANS.length) % PLANS.length; img.src = PLANS[i].src + (rev ? '?r' + rev : ''); img.alt = PLANS[i].n + ' ' + PLANS[i].t; sheet.classList.remove('zoom'); sheet.scrollTo(0, 0);
     [...list.children].forEach((b, j) => b.setAttribute('aria-current', String(j === i))); }
   function open(from) { opener = from || null; el.classList.add('open'); show(i); document.getElementById('pclose').focus(); }
   function close() { el.classList.remove('open'); if (opener) opener.focus(); }
