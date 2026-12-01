@@ -294,6 +294,7 @@ setTimeout(function () {
     FLUTE: STD({ map: fluteTex(), roughness: 0.7 })
   };
   Object.keys(TEX).forEach((k) => {
+    if (k.startsWith('ST-5X')) return;   // Paonazzo alternate: textures load only when picked (enstone)
     const rough = k.startsWith('ST') ? 0.35 : k === 'FL-4' || k === 'FB-1' ? 1 : 0.65;
     MAT[k] = STD({ map: tex(k), roughness: k === 'FL-0' ? 0.45 : rough });
   });
@@ -950,10 +951,12 @@ setTimeout(function () {
   const st3alt = {};
   const st3of = (v, k) => { const id = v + k; if (!st3alt[id]) { const t = st3[v].map.clone(), tl = TEX[k].tile, base = TEX['ST-3B'].tile; t.repeat.set(tx(tl) / base, ty(tl) / base); t.needsUpdate = true; st3alt[id] = t; } return st3alt[id]; };
   const ST5P = Object.keys(TEX).filter((k) => k.startsWith('ST-5-P'));
-  const st5 = { luxe: {}, pao: {} }; ST5P.forEach((k) => { st5.luxe[k] = MAT[k].map; st5.pao[k] = MAT['ST-5X-P' + k.slice(6)].map; });
+  const st5luxe = {}; ST5P.forEach((k) => { st5luxe[k] = MAT[k].map; });
+  // Paonazzo map for a Luxe piece, loaded on first use; a piece with no ST-5X texture keeps its Luxe map
+  const st5pao = (k) => { const a = 'ST-5X-P' + k.slice(6); return TEX[a] ? tex(a) : st5luxe[k]; };
   document.getElementById('enstone').addEventListener('change', (e) => {
     const v = e.target.value;
-    ST5P.forEach((k) => { const m = MAT[k]; m.map = st5[v][k]; m.roughness = v === 'pao' ? 0.22 : 0.5; m.clearcoat = v === 'pao' ? 0.85 : 0.12; m.clearcoatRoughness = v === 'pao' ? 0.06 : 0.45; m.needsUpdate = true; });
+    ST5P.forEach((k) => { const m = MAT[k]; m.map = v === 'pao' ? st5pao(k) : st5luxe[k]; m.roughness = v === 'pao' ? 0.22 : 0.5; m.clearcoat = v === 'pao' ? 0.85 : 0.12; m.clearcoatRoughness = v === 'pao' ? 0.06 : 0.45; m.needsUpdate = true; });
   });
   document.getElementById('gbstone').addEventListener('change', (e) => {
     const v = e.target.value, o = st3[v], m = MAT['ST-3']; m.map = o.map; m.bumpMap = v === 'gg' ? null : o.map; m.bumpScale = o.bump; m.roughness = o.r; m.clearcoat = o.cc; m.needsUpdate = true;
