@@ -61,8 +61,8 @@ body { margin: 0; background: #1a1816; color: var(--ink); font-family: var(--bod
 #qnote button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #pad { position: fixed; z-index: 6; left: max(22px, env(safe-area-inset-left, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: 112px; height: 112px; border-radius: 50%; background: var(--hud); border: 1px solid var(--line); touch-action: none; display: none; }
 #knob { position: absolute; left: 36px; top: 36px; width: 40px; height: 40px; border-radius: 50%; background: rgba(217, 178, 124, 0.85); }
-#hero { position: fixed; inset: 0; z-index: 20; background: #1a1816; display: flex; align-items: flex-end; }
-#hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,16,0.05) 35%, rgba(20,18,16,0.82) 100%); }
+#hero { position: fixed; inset: 0; z-index: 20; background: #1a1816 url(tex/hero.3408dd07f4.jpg) 55% 50% / cover no-repeat; display: flex; align-items: flex-end; }
+#hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,16,0.05) 35%, rgba(20,18,16,0.82) 100%), linear-gradient(90deg, rgba(20,18,16,0.55) 0%, rgba(20,18,16,0) 60%); }
 #hero .in { position: relative; padding: 0 max(28px, env(safe-area-inset-left, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)); max-width: 640px; }
 #hero .kick { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; color: var(--accent); margin: 0 0 10px; }
 #hero h2 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0 0 12px; text-wrap: balance; }
